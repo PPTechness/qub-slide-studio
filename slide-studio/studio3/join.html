@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="referrer" content="no-referrer">
+<title>Your bingo card</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Avenir Next","Segoe UI",system-ui,sans-serif;background:#f6f6fc;color:#1b2140;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:1.2rem;gap:1rem}
+h1{font-size:1.4rem}
+#card{display:grid;gap:.4rem;grid-template-columns:repeat(var(--side,3),minmax(0,1fr));width:min(32rem,100%)}
+#card button{aspect-ratio:1;font:inherit;font-weight:600;font-size:clamp(.75rem,3.6vw,1.05rem);border:2px solid #d3d6ea;border-radius:.6rem;background:#fff;color:#1b2140;padding:.25rem;overflow-wrap:anywhere;hyphens:auto}
+#card button[aria-pressed=true]{background:#4a3fe0;border-color:#4a3fe0;color:#fff}
+#card button:focus-visible{outline:3px solid #ff9a3c}
+#status{min-height:1.5em;font-weight:700}
+p.small{font-size:.85rem;color:#5a6180;text-align:center;max-width:26rem}
+</style>
+</head>
+<body>
+<h1>Your bingo card</h1>
+<div id="card"></div>
+<p id="status" role="status"></p>
+<p class="small">Tap a term when you hear its clue. This card lives only on your phone: nothing is sent anywhere.</p>
+<script>
+(() => {
+  'use strict';
+  const raw = new URLSearchParams(location.hash.slice(1)).get('t') || '';
+  const terms = raw.split('|').map(t => t.trim().slice(0, 80)).filter(Boolean).slice(0, 100);
+  const status = document.getElementById('status'), grid = document.getElementById('card');
+  if (terms.length < 4) { status.textContent = 'This link has no bingo terms. Scan the code on the slide again.'; return; }
+  const side = Math.min(terms.length >= 16 ? 4 : terms.length >= 9 ? 3 : 2, Math.floor(Math.sqrt(terms.length)));
+  const key = 'bingo:' + raw;
+  let state = null;
+  try { state = JSON.parse(localStorage.getItem(key)); } catch { /* Private browsing: keep it in memory. */ }
+  if (!state || !Array.isArray(state.card) || state.card.length !== side * side) {
+    const order = terms.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+    state = {card: order.slice(0, side * side), marked: []};
+  }
+  const save = () => { try { localStorage.setItem(key, JSON.stringify(state)); } catch { /* Fine without. */ } };
+  const hasLine = () => {
+    const range = [...Array(side).keys()], all = list => list.every(i => state.marked.includes(state.card[i]));
+    return range.some(i => all(range.map(j => i * side + j)) || all(range.map(j => j * side + i))) ||
+      all(range.map(i => i * side + i)) || all(range.map(i => (i + 1) * side - i - 1));
+  };
+  grid.style.setProperty('--side', side);
+  const draw = () => {
+    grid.replaceChildren(...state.card.map(i => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = terms[i];
+      b.setAttribute('aria-pressed', String(state.marked.includes(i)));
+      b.onclick = () => {
+        state.marked = state.marked.includes(i) ? state.marked.filter(x => x !== i) : [...state.marked, i];
+        save(); draw();
+      };
+      return b;
+    }));
+    status.textContent = state.marked.length === state.card.length ? 'Full house!' : hasLine() ? 'Bingo! You have a line.' : '';
+  };
+  save(); draw();
+})();
+</script>
+</body>
+</html>
