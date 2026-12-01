@@ -23,6 +23,7 @@ p.small{font-size:.85rem;color:#5a6180;text-align:center;max-width:26rem}
 <div id="card"></div>
 <p id="status" role="status"></p>
 <p class="small">Tap a term when you hear its clue. This card lives only on your phone: nothing is sent anywhere.</p>
+<details id="review"><summary>Review my card</summary><p></p></details>
 <script>
 (() => {
   'use strict';
@@ -47,6 +48,9 @@ p.small{font-size:.85rem;color:#5a6180;text-align:center;max-width:26rem}
   };
   grid.style.setProperty('--side', side);
   const draw = () => {
+    const reflection = document.querySelector("#review p");
+    const list = marked => state.card.filter(i => state.marked.includes(i) === marked).map(i => terms[i]).join(", ") || "None";
+    reflection.textContent = "Marked: " + list(true) + ". Still to identify: " + list(false) + ".";
     grid.replaceChildren(...state.card.map(i => {
       const b = document.createElement('button');
       b.type = 'button';
