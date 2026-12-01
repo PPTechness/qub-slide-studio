@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: https:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="Slide Studio 3">
+<title>Reading claims carefully</title>
+<style>:root{--page:#fbfbfe;--bg:#fbfbfe;--panel:#ffffff;--ink:#1b2140;--muted:#5a6180;--line:#d9dcec;--accent:#4a3fe0;--accent-ink:#ffffff;--good:#137a4b;--warn:#a35c00;--bad:#c0233f;color-scheme:light}
+:is(.a-flashcards,.a-quiz) .stage>.done{
+  min-height:0;overflow:auto;display:flex;flex-flow:row wrap;
+  align-content:safe center;align-items:center;justify-content:center;
+  gap:.45rem .55rem;padding:.3rem;text-align:center
+}
+:is(.a-flashcards,.a-quiz) .done>strong{flex:0 0 100%;font-size:min(2.8rem,12vh)}
+:is(.a-flashcards,.a-quiz) .done>p{flex:0 0 100%;margin:0 0 .25rem}
+:is(.a-flashcards,.a-quiz) .done>button{max-width:100%;white-space:normal;font-size:.92rem}
+
+.report-list{max-height:50vh;overflow:auto;padding-left:1.6em;text-align:left;overflow-wrap:anywhere}.report-list li{padding:.6em 0;border-bottom:1px solid var(--line)}.report-list p{margin:.25em 0;white-space:pre-wrap}.report-list,.report-list *{user-select:text;-webkit-user-select:text}
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;font-size:max(9px,min(1.6vw,2.844vh));overscroll-behavior:none}
+body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--page);color:var(--ink);line-height:1.35;
+font-family:"Avenir Next","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+#app{height:100%;display:flex;flex-direction:column;gap:.8rem;padding:1.1rem 1.4rem .9rem}
+header{display:flex;align-items:baseline;gap:1rem;min-height:0}
+h1{font-size:1.45rem;font-weight:700;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+h2{font-size:1.2rem}
+.meta{margin-left:auto;font-size:1rem;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.stage{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;gap:.7rem}
+.bar{display:flex;gap:.55rem;align-items:center;justify-content:center;flex-wrap:wrap}
+.spacer{flex:1}
+button{font:inherit;font-size:1.02rem;font-weight:600;color:var(--ink);background:var(--panel);border:.1rem solid var(--line);
+border-radius:.6rem;padding:.4rem 1rem;min-height:2.4rem;cursor:pointer;touch-action:manipulation}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:.2rem solid var(--accent);outline-offset:.12rem}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button:disabled{opacity:.35;cursor:default}
+button.quiet{background:transparent;border-color:transparent;color:var(--muted)}
+textarea,input,select{font:inherit;font-size:1rem;color:var(--ink);background:var(--panel);border:.1rem solid var(--line);border-radius:.5rem;padding:.45rem .6rem}
+textarea{resize:none;width:100%}
+.scroll{overflow-y:auto;overscroll-behavior:contain}
+.scroll::-webkit-scrollbar{width:1.1rem}
+.scroll::-webkit-scrollbar-thumb{background:var(--muted);border-radius:1rem;border:.25rem solid var(--bg)}
+.pager{display:flex;gap:.35rem;justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:4.2rem;transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);
+padding:.55rem 1rem;border-radius:.5rem;font-size:.95rem;max-width:92%;text-align:center}
+.veil{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:1.2rem;background:rgba(8,10,26,.62)}
+.sheet{background:var(--bg);color:var(--ink);border:.1rem solid var(--line);border-radius:.9rem;padding:1.1rem 1.2rem;
+width:min(34rem,100%);max-height:100%;min-height:0;display:flex;flex-direction:column;gap:.65rem}
+.sheet .row{display:flex;gap:.5rem;justify-content:flex-end;flex-wrap:wrap}
+.print-title{display:none}
+@media print {
+  html:has(.print-report),body:has(.print-report){height:auto!important;overflow:visible!important;background:white;color:black;font:12pt/1.45 sans-serif}
+  body:has(.print-report)>:not(.veil),.print-report button,.print-report .row{display:none!important}
+  .veil:has(.print-report),.sheet.print-report,.print-report .report-list{position:static;display:block;width:auto;height:auto;max-height:none;padding:0;overflow:visible;border:0;background:white;color:black}
+  .print-report .print-title{display:block;color:black;margin-bottom:8pt}
+  .print-report .report-list{padding-left:1.5em}
+  .print-report li{break-inside:avoid;margin:1em 0}
+  .print-report p{white-space:pre-wrap;overflow-wrap:anywhere}
+}
+.qr{display:block;width:100%;height:100%;border-radius:.6rem}
+[hidden]{display:none!important}
+.spills{overflow-y:auto!important;overscroll-behavior:contain}
+.spills>*{flex-shrink:0}
+.p-dots #app{background-image:radial-gradient(color-mix(in srgb,var(--ink) 16%,transparent) .1rem,transparent .12rem);background-size:1.5rem 1.5rem}
+.p-stripes #app{background-image:repeating-linear-gradient(135deg,transparent 0 1.6rem,color-mix(in srgb,var(--accent) 9%,transparent) 1.6rem 3.2rem)}
+.p-glow #app{background-image:radial-gradient(60% 75% at 50% 42%,color-mix(in srgb,var(--accent) 28%,transparent),transparent)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Tall and square slides: size type by the height too, so it can still be read from the back of a room. */
+@media (max-aspect-ratio:1/1){html{font-size:max(10px,min(2.7vw,2vh))}#app{padding:.9rem .9rem .8rem}h1{font-size:1.3rem}}
+
+.split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}
+.source,.work{min-height:0;background:var(--panel);border:.1rem solid var(--line);border-radius:.9rem;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.7rem;overflow:hidden}
+.source img{flex:1;min-height:0;max-width:100%;object-fit:contain}
+.source blockquote{font-size:calc(1.3rem*var(--fit,1));white-space:pre-wrap;font-family:Charter,"Iowan Old Style",Georgia,serif;line-height:1.5}
+.work p{font-size:calc(1.1rem*var(--fit,1));white-space:pre-wrap}
+.work .q{font-weight:700;font-size:calc(1.3rem*var(--fit,1))}
+.work textarea{flex:1;min-height:3.5rem}
+.model{border-left:.3rem solid var(--accent);padding-left:.7rem}
+@media (max-aspect-ratio:1/1){.split{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1.2fr)}}
+@media screen and (max-width:640px){
+  html:has(.phone-player){font-size:16px}
+  .phone-player,.phone-player #app{height:auto;min-height:100%;overflow:visible}
+  .phone-player .split{display:flex;flex-direction:column}
+  .phone-player .stage,.phone-player .source,.phone-player .work{overflow:visible}
+  .phone-player .source img{flex:none;max-height:30vh}
+  .phone-player .work textarea{min-height:7rem}
+  .phone-player .bar{flex-wrap:wrap}
+  .phone-player .bar button,.phone-player .sheet button{min-height:44px}
+}
+</style>
+</head>
+<body class="a-detective p-none">
+<script type="application/json" id="studio-data">{"type":"detective","title":"Reading claims carefully","settings":{"phones":false,"theme":"paper"},"items":[{"title":"Does the figure show that?","image":"","evidence":"Illustrative class data: students who attended an optional session averaged 8 marks higher than other students.","scenario":"A colleague concludes that the session raised marks by 8.","question":"What else could explain the difference?","answer":"Attendance was optional, so keener students may have chosen to attend. The comparison is not controlled."}],"phone":true}</script>
+<div id="app"></div>
+<script src="../slide-studio/vendor/fflate-0.8.3.js"></script><script>(function loadCases() {
+  window.addEventListener('hashchange', () => location.reload());
+  const node = document.getElementById('studio-data');
+  const data = JSON.parse(node.textContent);
+  document.body.classList.add('phone-player');
+  if (!location.hash.slice(1)) return;
+  try {
+    const fragment = location.hash.slice(1);
+    if (fragment.length > 1800 || !/^[\w-]+$/.test(fragment)) throw Error();
+    const bytes = Uint8Array.from(atob(fragment.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+    const output = fflate.unzlibSync(bytes, {out: new Uint8Array(48001)});
+    if (output.length > 48000) throw Error();
+    const [title, settings, items] = JSON.parse(fflate.strFromU8(output));
+    if (typeof title !== 'string' || !settings || !Array.isArray(items) || !items.length || items.length > 300) throw Error();
+    const cases = items.map(item => {
+      const c = {};
+      for (const field of ['title', 'evidence', 'scenario', 'question', 'answer', 'image']) {
+        c[field] = item[field] ?? '';
+        if (typeof c[field] !== 'string') throw Error();
+      }
+      if (!c.title || !c.question || !c.answer || !(c.image || c.evidence)) throw Error();
+      if (c.image && new URL(c.image).protocol !== 'https:') throw Error();
+      return c;
+    });
+    node.textContent = JSON.stringify({...data, title, items: cases});
+    document.title = title || 'Source detective';
+  } catch {
+    document.getElementById('app').textContent = 'This activity link is incomplete. Scan the slide again.';
+    node.remove();
+  }
+})();</script><script>if(document.getElementById("studio-data"))(()=>{'use strict';
+const S=(function studioRuntime(makeQR) {
+  const data = JSON.parse(document.getElementById('studio-data').textContent);
+  const app = document.getElementById('app');
+  const S = {data, settings: data.settings, items: data.items, save() {}};
+
+  const el = S.el = (tag, props, ...kids) => {
+    const node = document.createElement(tag);
+    for (const [k, v] of Object.entries(props || {})) {
+      if (v === undefined || v === null || v === false) continue;
+      if (k === 'class') node.className = v;
+      else if (k === 'text') node.textContent = v;
+      else if (k.startsWith('on')) node.addEventListener(k.slice(2), v);
+      else node.setAttribute(k, v === true ? '' : v);
+    }
+    for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) node.append(kid.nodeType ? kid : String(kid));
+    return node;
+  };
+  S.button = (label, onclick, props = {}) => el('button', {type: 'button', onclick, ...props}, label);
+
+  const heading = el('h1', {text: data.title});
+  const meta = el('p', {class: 'meta', 'aria-live': 'polite'});
+  S.header = el('header', {}, heading, meta);
+  S.stage = el('main', {class: 'stage'});
+  S.bar = el('footer', {class: 'bar'});
+  app.append(S.header, S.stage, S.bar);
+  S.meta = text => { meta.textContent = text; };
+
+  S.shuffle = list => {
+    const out = list.slice();
+    for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+    return out;
+  };
+  S.time = seconds => {
+    const s = Math.max(0, Math.round(seconds)), h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, r = String(s % 60).padStart(2, '0');
+    return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`;
+  };
+
+  /* Shrink type until a box fits, so there is nothing to scroll. */
+  /* Shrink text until it fits, but never below a readable size: past that, the box scrolls instead. */
+  S.floor = min => Math.max(min, Math.min(1, 9 / (parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.15)));
+  S.fit = (box, min = 0.4) => {
+    let scale = 1;
+    const floor = S.floor(min);
+    const spills = () => box.scrollHeight > box.clientHeight + 1 || box.scrollWidth > box.clientWidth + 1;
+    box.classList.remove('spills');
+    box.style.setProperty('--fit', '1');
+    while (scale > floor && spills()) {
+      scale = Math.max(floor, scale - 0.05);
+      box.style.setProperty('--fit', scale.toFixed(2));
+    }
+    box.classList.toggle('spills', box.scrollHeight > box.clientHeight + 1);
+  };
+  S.onResize = fn => {
+    let frame = 0;
+    window.addEventListener('resize', () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(fn); });
+  };
+
+  /* A scrolling area with its own up and down buttons, for show screens where the wheel does not arrive. */
+  S.pager = box => {
+    box.classList.add('scroll');
+    const move = direction => { box.scrollBy({top: direction * box.clientHeight * 0.8, behavior: 'smooth'}); };
+    const up = S.button('▲', () => move(-1), {class: 'page-up', 'aria-label': 'Scroll up'});
+    const down = S.button('▼', () => move(1), {class: 'page-down', 'aria-label': 'Scroll down'});
+    const nav = el('div', {class: 'pager'}, up, down);
+    const update = () => {
+      nav.hidden = box.scrollHeight <= box.clientHeight + 2;
+      up.disabled = box.scrollTop <= 1;
+      down.disabled = box.scrollTop + box.clientHeight >= box.scrollHeight - 2;
+    };
+    box.addEventListener('scroll', update, {passive: true});
+    S.onResize(update);
+    return {nav, update: () => requestAnimationFrame(update)};
+  };
+
+  /* The wheel scrolls what is under the pointer and never travels on to the slide show. */
+  window.addEventListener('wheel', event => {
+    if (event.ctrlKey) return;
+    event.preventDefault();
+    const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? window.innerHeight : 1;
+    for (let node = event.target; node && node.nodeType === 1; node = node.parentElement) {
+      if (node.scrollHeight <= node.clientHeight + 1) continue;
+      if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY)) continue;
+      node.scrollTop += event.deltaY * unit;
+      break;
+    }
+  }, {passive: false});
+
+  let toastNode, toastTimer;
+  S.toast = text => {
+    toastNode?.remove();
+    clearTimeout(toastTimer);
+    toastNode = el('div', {class: 'toast', role: 'status'}, text);
+    document.body.append(toastNode);
+    toastTimer = setTimeout(() => toastNode.remove(), 3500);
+  };
+
+  const open = [];
+  S.sheet = (title, ...kids) => {
+    const back = document.activeElement;
+    const sheet = el('div', {class: 'sheet', role: 'dialog', 'aria-modal': 'true', 'aria-label': title}, el('h2', {text: title}), ...kids);
+    const veil = el('div', {class: 'veil'}, sheet);
+    const close = () => {
+      veil.remove();
+      const i = open.indexOf(close);
+      if (i >= 0) open.splice(i, 1);
+      if (back && back !== document.body) back.focus?.();
+    };
+    veil.addEventListener('click', event => { if (event.target === veil) close(); });
+    open.push(close);
+    document.body.append(veil);
+    return {close, sheet};
+  };
+
+  S.report = (title, rows) => {
+    const list = el('ol', {class: 'report-list'}, rows.map(([heading, ...details]) =>
+      el('li', {}, el('b', {text: heading}), details.filter(Boolean).map(text => el('p', {text})))));
+    const panel = S.sheet(title, list);
+    if (data.phone && data.type === 'detective') {
+      panel.sheet.classList.add('print-report');
+      panel.sheet.prepend(el('h1', {class: 'print-title', text: data.title || 'Source detective'}));
+      panel.sheet.append(S.button('Print or save PDF', () => window.print()));
+    }
+    const copy = S.button('Select report to copy', () => {
+      const range = document.createRange();
+      range.selectNodeContents(list);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      S.toast('Press Command+C or Ctrl+C to copy the report.');
+    });
+    const close = S.button('Close', panel.close);
+    panel.sheet.append(el('div', {class: 'row'}, copy, close));
+    close.focus();
+  };
+
+  /* Escape closes anything open here. Otherwise it is left alone so PowerPoint can receive it. */
+  window.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.repeat) return;
+    if (open.length) { event.preventDefault(); event.stopPropagation(); open[open.length - 1](); return; }
+    document.activeElement?.blur?.();
+    try { window.parent.focus(); } catch { /* The host may not allow it. */ }
+    S.toast('Keyboard released. Press Esc again, or choose End show under the slide.');
+  }, true);
+
+  /* A clicked button must not stay armed for a presenter remote's Enter or Space. */
+  document.addEventListener('click', event => {
+    if (event.detail > 0) event.target.closest?.('button')?.blur();
+  });
+
+  let audio;
+  const wake = () => {
+    try { audio ||= new (window.AudioContext || window.webkitAudioContext)(); audio.resume?.(); } catch { /* No sound available. */ }
+  };
+  document.addEventListener('pointerdown', wake, {once: true});
+  S.chime = (times = 1) => {
+    wake();
+    if (!audio) return;
+    for (let i = 0; i < times; i++) {
+      const at = audio.currentTime + i * 0.45;
+      for (const [frequency, level] of [[880, 0.22], [1318, 0.1]]) {
+        const tone = audio.createOscillator(), gain = audio.createGain();
+        tone.frequency.value = frequency;
+        gain.gain.setValueAtTime(0.0001, at);
+        gain.gain.exponentialRampToValueAtTime(level, at + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.4);
+        tone.connect(gain).connect(audio.destination);
+        tone.start(at);
+        tone.stop(at + 0.42);
+      }
+    }
+  };
+
+  /* Save work done on the slide, through the player's saved-progress channel. */
+  S.persist = ({snapshot, restore, reset}) => {
+    if (data.phone) {
+      const key = 'qub-phone-v1:' + location.pathname + location.hash;
+      try { const saved = localStorage.getItem(key); if (saved) restore(JSON.parse(saved)); } catch { /* Fresh session. */ }
+      S.save = () => {
+        try { localStorage.setItem(key, JSON.stringify(snapshot())); }
+        catch { S.toast('Your browser could not save this progress. Take a screenshot to keep it.'); }
+      };
+      return;
+    }
+    const token = document.documentElement.dataset.qubResume;
+    let port = null, last = JSON.stringify(snapshot()), timer;
+    S.save = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        const state = snapshot(), text = JSON.stringify(state);
+        if (text === last) return;
+        last = text;
+        if (text.length > 64000) { S.toast('This slide is too full to save any more.'); return; }
+        port?.postMessage({type: 'save', state});
+      }, 350);
+    };
+    if (!token || window.parent === window) return;
+    window.addEventListener('message', event => {
+      if (port || event.source !== window.parent || event.data?.type !== 'qub-progress-connect' || !event.ports[0]) return;
+      port = event.ports[0];
+      port.onmessage = ({data: message}) => {
+        if (message?.type === 'restore' && message.state) { try { restore(message.state); last = JSON.stringify(snapshot()); } catch { reset(); } }
+        if (message?.type === 'reset') { reset(); S.save(); }
+      };
+    });
+    window.parent.postMessage({type: 'qub-progress-ready', kind: 'qblit', token}, '*');
+  };
+
+  if (makeQR) S.qr = text => {
+    const grid = makeQR(text), size = grid.length, ns = 'http://www.w3.org/2000/svg';
+    let path = '';
+    grid.forEach((row, y) => row.forEach((dark, x) => { if (dark) path += `M${x} ${y}h1v1h-1z`; }));
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox', `-4 -4 ${size + 8} ${size + 8}`);
+    svg.setAttribute('class', 'qr');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'QR code');
+    svg.setAttribute('shape-rendering', 'crispEdges');
+    const back = document.createElementNS(ns, 'rect');
+    for (const [k, v] of [['x', -4], ['y', -4], ['width', size + 8], ['height', size + 8], ['fill', '#fff']]) back.setAttribute(k, v);
+    const marks = document.createElementNS(ns, 'path');
+    marks.setAttribute('d', path);
+    marks.setAttribute('fill', '#000');
+    svg.append(back, marks);
+    return svg;
+  };
+  S.showQR = url => {
+    const graphic = el('div', {style:'width:min(70vw,58vh);aspect-ratio:1;margin:auto'}, S.qr(url));
+    const dialog = S.sheet('Scan to try it yourself', graphic);
+    dialog.sheet.append(S.button('Close', dialog.close));
+  };
+  if (data.joinUrl && data.type !== 'bingo') S.header.append(S.button('Student QR', () => S.showQR(data.joinUrl)));
+  return S;
+})();
+(S => {
+    const {el} = S, cases = S.items;
+    let pos = 0, notes = {}, shown = {};
+    const source = el('section', {class: 'source', 'aria-label': 'Source'}), work = el('section', {class: 'work', 'aria-label': 'Question'});
+    S.stage.append(el('div', {class: 'split'}, source, work));
+    const prev = S.button('Previous case', () => go(-1));
+    const compare = S.button('Compare with model answer', () => { shown[pos] = !shown[pos]; show(); S.save(); }, {class: 'primary'});
+    const next = S.button('Next case', () => go(1));
+    S.bar.append(prev, compare, next);
+    if (S.data.caseUrls) S.header.append(S.button('Student QR for this case', () => S.showQR(S.data.caseUrls[pos])));
+    function show() {
+      const c = cases[pos];
+      source.replaceChildren(...[el('h2', {text: c.title}), c.image ? el('img', {src: c.image, alt: c.title}) : null, c.evidence ? el('blockquote', {text: c.evidence}) : null].filter(Boolean));
+      const input = el('textarea', {placeholder: 'Write your reasoning before you compare', 'aria-label': 'Your reasoning', maxlength: 1500});
+      input.value = notes[pos] || '';
+      input.addEventListener('input', () => { notes[pos] = input.value; S.save(); });
+      work.replaceChildren(...[c.scenario ? el('p', {text: c.scenario}) : null, el('p', {class: 'q', text: c.question}),
+        shown[pos] ? el('p', {class: 'model', text: c.answer}) : input,
+        shown[pos] && notes[pos] ? el('p', {text: `You wrote: ${notes[pos]}`}) : null].filter(Boolean));
+      compare.textContent = shown[pos] ? 'Back to your reasoning' : 'Compare with model answer';
+      prev.disabled = pos === 0; next.disabled = pos === cases.length - 1;
+      S.meta(`Case ${pos + 1} of ${cases.length}`);
+      S.fit(source); S.fit(work);
+    }
+    S.bar.append(S.button('Review reasoning', () => S.report('Case reflections', cases.map((c,i) =>
+      [c.title, c.evidence, c.image && S.data.phone ? c.image : null, c.scenario, c.question, 'Your reasoning · ' + (notes[i] || 'No response recorded'), 'Model answer · ' + c.answer]))));
+    function go(step) { pos = Math.max(0, Math.min(cases.length - 1, pos + step)); show(); S.save(); }
+    show();
+    S.persist({
+      snapshot: () => ({pos, notes, shown}),
+      restore: s => { pos = Math.max(0, Math.min(cases.length - 1, s.pos | 0)); notes = s.notes || {}; shown = s.shown || {}; show(); },
+      reset: () => { pos = 0; notes = {}; shown = {}; show(); }
+    });
+    S.onResize(() => { S.fit(source); S.fit(work); });
+  })(S);
+})();</script>
+</body>
+</html>
