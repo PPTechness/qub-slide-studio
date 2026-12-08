@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ContentApp">
+  <Id>cd30d7c1-b08c-4999-a312-db52362f7741</Id><Version>1.0.0.0</Version><ProviderName>Q Slides</ProviderName><DefaultLocale>en-GB</DefaultLocale>
+  <DisplayName DefaultValue="Q Slides Player"/><Description DefaultValue="Present a Q Slides activity in PowerPoint."/>
+  <IconUrl DefaultValue="https://pptechness.github.io/qub-slide-studio/q-slides/web/icon-32.png"/><HighResolutionIconUrl DefaultValue="https://pptechness.github.io/qub-slide-studio/q-slides/web/icon-64.png"/><SupportUrl DefaultValue="https://pptechness.github.io/qub-slide-studio/q-slides/web/help.html"/>
+  <Hosts><Host Name="Presentation"/></Hosts><DefaultSettings><SourceLocation DefaultValue="https://pptechness.github.io/qub-slide-studio/q-slides/web/player.html"/><RequestedWidth>960</RequestedWidth><RequestedHeight>540</RequestedHeight></DefaultSettings><Permissions>Restricted</Permissions><AllowSnapshot>true</AllowSnapshot>
+</OfficeApp>

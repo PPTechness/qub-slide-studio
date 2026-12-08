@@ -1,0 +1,119 @@
+#studio { border-top: 4px solid transparent; border-image: var(--studio-ribbon) 1; }
+.top > a { font: 800 1rem/1.2 system-ui,sans-serif; color: inherit; text-decoration: none; }
+:focus-visible { outline: 3px solid #145cc4; outline-offset: 2px; }
+
+:root {
+  --studio-ribbon: linear-gradient(90deg,#fa6591,#8851fa,#23a8f5,#71dc8b);
+  --bg: #fff;
+  --ink: #192143;
+  --muted: #515b75;
+  --line: #c4cad9;
+  --accent: #145cc4;
+  --soft: #edf4ff;
+  --mini-ink: #253d55;
+  --mini-soft: #dbe6ec;
+  --top: #fff;
+  --top-ink: #192143;
+}
+body {font: 0.9375rem/1.5 Aptos, "Avenir Next", Arial, sans-serif}
+.top {display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; padding: 4px 32px 4px 12px; border-bottom: 1px solid var(--line)}
+.top > a {display:inline-flex;align-items:center;gap:5px;width: fit-content; padding: 6px 0; font-family: inherit; letter-spacing: -.025em}
+.top nav {flex: 1 1 auto; justify-content: space-between; border: 0; border-radius: 0; padding: 0; gap: 12px; min-width: 0}
+.top nav > button, .support-nav > summary {
+  display: inline-flex; align-items: center; min-height: 36px; gap: 7px; padding: 3px 5px;
+  border: 0; border-bottom: 3px solid transparent; border-radius: 0; color: var(--muted);
+  font-size: .875rem; background: transparent;
+}
+.top nav > button::before {
+  content: ""; width: 5px; height: 5px; margin: -6px 6px 0 0; background: currentColor;
+  box-shadow: 7px 0 currentColor, 0 7px currentColor, 7px 7px currentColor;
+}
+.top nav > button[aria-current=page], .support-nav[open] > summary, .support-nav > .current {
+  color: var(--accent); border-bottom-color: currentColor; background: transparent;
+}
+.top nav > button:hover, .support-nav > summary:hover {background: var(--soft); box-shadow: none}
+.top :focus-visible {outline-color: var(--accent); outline-offset: -2px}
+.support-links {min-width: min(210px, 80vw)}
+.support-links :is(a, button) {
+  display: block; width: 100%; box-sizing: border-box; text-align: left;
+  padding: 7px 11px; border: 1px solid transparent; border-radius: 6px;
+  font-family: inherit; font-weight: 650; font-size: .9rem;
+  line-height: 1.4; color: var(--ink); background: var(--panel); text-decoration: none;
+}
+.support-links :is(a, button):hover {background: var(--soft)}
+.sample-layout {display: block; width: 100%; height: auto}
+.dialog-head .dialog-close:hover {background:var(--soft); color:var(--accent)}
+.gallery-intro, .example {display: grid; gap: 8px}
+.gallery-intro h1 {font-size: 1.55rem; line-height: 1.2; letter-spacing: -.035em}
+.example > button {justify-self: start}
+.gallery-title, .gallery-actions {display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.gallery-title {justify-content:space-between}
+.gallery-actions {align-items:flex-end}
+.gallery-actions .field {flex:1 1 8rem; min-width:0; margin:0}
+.gallery-actions .field > span, .support-links .field > span {font-size:.8125rem; font-weight:650; color:var(--muted)}
+.gallery-actions select, .gallery-actions .edit-current {box-sizing:border-box; height:2.375rem; border-radius:7px; font:inherit; font-size:.875rem}
+.gallery-actions select {appearance:none; padding:0 28px 0 10px; background-image:linear-gradient(45deg, transparent 50%, currentColor 50%),linear-gradient(135deg, currentColor 50%, transparent 50%); background-position:right 14px center,right 10px center; background-size:4px 4px; background-repeat:no-repeat}
+@media(forced-colors:active) { .gallery-actions select {appearance:auto; background-image:none; padding-inline-end:4px} }
+.gallery-actions .edit-current {flex:0 0 auto; padding:5px 10px; color:var(--accent); font-weight:650; white-space:nowrap}
+.support-links .field {padding:5px 9px 10px; border-bottom:1px solid var(--line)}
+.access-tips {padding-inline-start:1.2em; display:grid; gap:.55rem}
+.block > a {text-decoration:underline; text-underline-offset:.18em}
+@media(max-width:300px) { .brand-product {display:none} }
+@media(max-width:260px) { .top {padding-inline-end:16px} .gallery-actions {gap:5px} }
+.example-card {position: relative; overflow: hidden; display: grid; gap: 1rem; padding: 15px; border: 1px solid var(--line); border-radius: 8px; background: white}
+.example-card::after {content: ""; position: absolute; top: 0; right: 0; width: 29%; height: 30px; border-bottom-left-radius: 85% 95%; background: url('../ribbons.webp') center / cover; pointer-events: none}
+.example-card small {font-weight: 700; color: var(--accent)}
+.hint {font-size: .8125rem}
+.group h2 {font-size: 1.05rem}
+.body {width: 100%; max-width: 1000px; align-self: center}
+.tiles {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px}
+.tile {
+  min-width: 0; padding: 10px; gap: 4px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); overflow-wrap: anywhere;
+}
+.tile .mini {
+  width: 58px; max-width: 100%; height: 34px; aspect-ratio: auto; margin: 0 0 2px;
+  border: 0; border-radius: 5px; background: #f2f6f8;
+}
+.tile:hover:not(:disabled) {border-color: var(--accent); background: #f5f8ff}
+.tile:hover:not(:disabled) .mini {box-shadow: none}
+.tile-name {font-size: .9375rem}
+.tile-blurb {font-size: .8125rem; line-height: 1.35}
+@media (min-width: 530px) {
+  .tiles {grid-template-columns: repeat(auto-fill, minmax(155px, 1fr))}
+}
+@media (max-width: 220px) {
+  .tiles {grid-template-columns: minmax(0, 1fr)}
+}
+.editor-tabs {background: #eff3f5; border: 1px solid var(--line); padding: 3px}
+.editor-tabs button {min-width: 0; min-height: 34px; font-size: .875rem; line-height: 1.2; color: var(--muted)}
+.editor-tabs button[aria-selected=true] {background: white; color: var(--ink); box-shadow: 0 1px 3px #253d5530}
+.editor-panel {display: grid; gap: 16px; min-width: 0}
+.editor-panel .block h3 {font-size: .975rem}
+.editor-panel .step-action {align-self: flex-start; color: var(--accent); border-color: var(--accent)}
+.editor-panel .check {align-items: baseline}
+.editor-panel input[type=checkbox] {width: 1rem; height: 1rem}
+
+/* Anchor the menu to the pane even when the navigation wraps. */
+.support-nav {position: static; margin-inline-start:auto}
+.support-links {top:100%; right:12px; max-width:calc(100% - 24px); max-height:calc(100vh - 80px); overflow-y:auto; overscroll-behavior:contain}
+
+.editor-options {border-top: 1px solid var(--line)}
+.editor-options > summary {padding: 10px 2px; font-weight: 650; cursor: pointer; color: var(--ink)}
+.editor-options > summary::marker {color: var(--accent)}
+.option-fields {display: grid; gap: 10px; padding: 2px 2px 12px; min-width: 0}
+
+
+.quick-preview { display: block; width: 100%; height: min(58vh, 28rem); border: 0; }
+
+.template-actions {display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.template-actions a {color:var(--accent); font-weight:600; text-underline-offset:.18em}
+@media (forced-colors: active) {
+  .top nav [aria-current=page], .support-nav > summary.current {
+    border-color: Highlight;
+    text-decoration: underline;
+  }
+}
+
+.crumb {flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 10px}
+.crumb .link {font-size:.8125rem; min-height:30px}

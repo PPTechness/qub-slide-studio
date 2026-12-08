@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="320" viewBox="0 0 640 320" role="img" aria-label="A route from Start to Finish">
+  <rect width="640" height="320" rx="18" fill="#f1f2fa"/>
+  <path d="M154 166h332m-26-21 26 21-26 21" stroke="#6550b9" stroke-width="10" fill="none"/>
+  <g fill="#fff" stroke="#514399" stroke-width="8"><circle cx="154" cy="166" r="38"/><circle cx="486" cy="166" r="38"/></g>
+  <g text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="#1e2644"><text x="154" y="257">Start</text><text x="486" y="257">Finish</text></g>
+</svg>

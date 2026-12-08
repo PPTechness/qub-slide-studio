@@ -1,0 +1,7 @@
+{
+  "name": "q-slides",
+  "private": true,
+  "scripts": {"build": "esbuild src/main.tsx --bundle --jsx=automatic --minify --legal-comments=linked --external:./ribbons.webp --outfile=web/tools.js"},
+  "dependencies": {"jszip":"3.10.1","qrcode-generator":"1.4.4","react":"19.2.7","react-dom":"19.2.7"},
+  "devDependencies": {"esbuild":"0.25.12"}
+}
